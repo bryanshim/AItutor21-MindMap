@@ -75,6 +75,48 @@
       </div>
     </div>
 
+    <!-- 온톨로지·컨텍스트·내보내기·AI 요약 (왼쪽으로 이동) -->
+    <div class="flex items-center gap-1 shrink-0">
+      <!-- Ontology Graph Toggle Button -->
+      <button id="btn-toggle-ontology" title="온톨로지 지식 그래프 보기" class="px-2 py-1 text-[11px] font-semibold text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200/80 rounded-lg transition flex items-center gap-1 shadow-xs whitespace-nowrap">
+        <i class="fa-solid fa-circle-nodes text-violet-600 text-[10px]"></i>
+        <span>온톨로지</span>
+        <span id="badge-triples-count" class="bg-violet-200 text-violet-800 text-[9px] px-1 py-0.2 rounded-full font-mono">0</span>
+      </button>
+
+      <!-- Context Graph Toggle Button -->
+      <button id="btn-toggle-context" title="컨텍스트 그래프 보기 (환경/인과/제약/도메인)" class="px-2 py-1 text-[11px] font-semibold text-cyan-700 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200/80 rounded-lg transition flex items-center gap-1 shadow-xs whitespace-nowrap">
+        <i class="fa-solid fa-arrows-to-circle text-cyan-600 text-[10px]"></i>
+        <span>컨텍스트</span>
+        <span id="badge-context-count" class="bg-cyan-200 text-cyan-800 text-[9px] px-1 py-0.2 rounded-full font-mono">0</span>
+      </button>
+
+      <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
+
+      <button id="btn-export-json" title="로컬 JSON 파일로 다운로드" class="px-2 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md border border-slate-200 transition flex items-center gap-1 whitespace-nowrap">
+        <i class="fa-solid fa-file-code text-slate-400 text-[10px]"></i>
+        <span>JSON</span>
+      </button>
+      <button id="btn-import-trigger" title="로컬 JSON 불러오기" class="px-2 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md border border-slate-200 transition flex items-center gap-1 whitespace-nowrap">
+        <i class="fa-solid fa-file-arrow-up text-slate-400 text-[10px]"></i>
+        <span>가져오기</span>
+      </button>
+      <input type="file" id="file-import" accept=".json" class="hidden" />
+
+      <button id="btn-export-png" title="PNG 이미지로 내보내기" class="px-2.5 py-1 text-[11px] font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-md shadow-xs transition flex items-center gap-1 whitespace-nowrap">
+        <i class="fa-solid fa-camera text-[10px]"></i>
+        <span>이미지</span>
+      </button>
+
+      <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
+
+      <!-- AI Visual Infographic Summary Poster Button -->
+      <button id="btn-generate-ai-poster" title="마인드맵 내용으로 그림 한 장 그리기" class="px-2.5 py-1 text-[11px] font-bold text-white bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 rounded-md shadow-xs transition flex items-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-[10px]"></i>
+        <span>AI 비주얼 요약</span>
+      </button>
+    </div>
+
     <!-- Center Control Group -->
     <div class="flex items-center bg-slate-100/90 p-0.5 rounded-lg border border-slate-200 gap-0.5 shrink-0">
       <!-- 새 글 (새 마인드맵) -->
@@ -159,47 +201,6 @@
 
     <!-- Right Operations (Export / Import) -->
     <div class="flex items-center gap-1 shrink-0">
-      <!-- Ontology Graph Toggle Button -->
-      <button id="btn-toggle-ontology" title="온톨로지 지식 그래프 보기" class="px-2 py-1 text-[11px] font-semibold text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200/80 rounded-lg transition flex items-center gap-1 shadow-xs whitespace-nowrap">
-        <i class="fa-solid fa-circle-nodes text-violet-600 text-[10px]"></i>
-        <span>온톨로지</span>
-        <span id="badge-triples-count" class="bg-violet-200 text-violet-800 text-[9px] px-1 py-0.2 rounded-full font-mono">0</span>
-      </button>
-
-      <!-- Context Graph Toggle Button -->
-      <button id="btn-toggle-context" title="컨텍스트 그래프 보기 (환경/인과/제약/도메인)" class="px-2 py-1 text-[11px] font-semibold text-cyan-700 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200/80 rounded-lg transition flex items-center gap-1 shadow-xs whitespace-nowrap">
-        <i class="fa-solid fa-arrows-to-circle text-cyan-600 text-[10px]"></i>
-        <span>컨텍스트</span>
-        <span id="badge-context-count" class="bg-cyan-200 text-cyan-800 text-[9px] px-1 py-0.2 rounded-full font-mono">0</span>
-      </button>
-
-      <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
-
-      <button id="btn-export-json" title="로컬 JSON 파일로 다운로드" class="px-2 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md border border-slate-200 transition flex items-center gap-1 whitespace-nowrap">
-        <i class="fa-solid fa-file-code text-slate-400 text-[10px]"></i>
-        <span>JSON</span>
-      </button>
-      <button id="btn-import-trigger" title="로컬 JSON 불러오기" class="px-2 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-md border border-slate-200 transition flex items-center gap-1 whitespace-nowrap">
-        <i class="fa-solid fa-file-arrow-up text-slate-400 text-[10px]"></i>
-        <span>가져오기</span>
-      </button>
-      <input type="file" id="file-import" accept=".json" class="hidden" />
-
-      <button id="btn-export-png" title="PNG 이미지로 내보내기" class="px-2.5 py-1 text-[11px] font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-md shadow-xs transition flex items-center gap-1 whitespace-nowrap">
-        <i class="fa-solid fa-camera text-[10px]"></i>
-        <span>이미지</span>
-      </button>
-
-      <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
-
-      <!-- AI Visual Infographic Summary Poster Button -->
-      <button id="btn-generate-ai-poster" title="마인드맵 내용으로 그림 한 장 그리기" class="px-2.5 py-1 text-[11px] font-bold text-white bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 rounded-md shadow-xs transition flex items-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-[10px]"></i>
-        <span>AI 비주얼 요약</span>
-      </button>
-
-      <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
-
       <!-- Google Drive Actions -->
       <div class="flex items-center bg-indigo-50/70 border border-indigo-200/80 rounded-lg p-0.5 gap-0.5">
       <!-- Google Login / Status Button -->
