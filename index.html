@@ -75,6 +75,13 @@
       </div>
     </div>
 
+    <!-- 새 문서 (맨 처음 메뉴) -->
+      <button id="btn-new-map" title="새 문서 — 빈 마인드맵으로 새로 시작 (지금 맵은 실행 취소 Ctrl+Z로 되돌릴 수 있음)" class="px-2.5 py-1 text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 rounded-lg transition flex items-center gap-1 shadow-xs whitespace-nowrap shrink-0">
+        <i class="fa-solid fa-file-circle-plus text-indigo-500 text-[10px]"></i>
+        <span>새 문서</span>
+      </button>
+
+
     <!-- 온톨로지·컨텍스트·내보내기·AI 요약 (왼쪽으로 이동) -->
     <div class="flex items-center gap-1 shrink-0">
       <!-- Ontology Graph Toggle Button -->
@@ -119,14 +126,6 @@
 
     <!-- Center Control Group -->
     <div class="flex items-center bg-slate-100/90 p-0.5 rounded-lg border border-slate-200 gap-0.5 shrink-0">
-      <!-- 새 글 (새 마인드맵) -->
-      <button id="btn-new-map" title="새 글 — 빈 마인드맵으로 새로 시작 (지금 맵은 실행 취소 Ctrl+Z로 되돌릴 수 있음)" class="px-2 py-1 text-[11px] font-semibold text-slate-700 hover:text-indigo-600 hover:bg-white rounded-md transition flex items-center gap-1 whitespace-nowrap shadow-none hover:shadow-xs">
-        <i class="fa-solid fa-file-circle-plus text-indigo-500 text-[10px]"></i>
-        <span>새 글</span>
-      </button>
-
-      <div class="w-px h-4 bg-slate-300 mx-0.5"></div>
-
       <!-- Add Child -->
       <button id="btn-add-child" title="하위 노드 추가 (Tab)" class="px-2 py-1 text-[11px] font-semibold text-slate-700 hover:text-indigo-600 hover:bg-white rounded-md transition flex items-center gap-1 whitespace-nowrap shadow-none hover:shadow-xs">
         <i class="fa-solid fa-plus text-indigo-500 text-[10px]"></i>
@@ -768,7 +767,7 @@
       render();
     }
 
-    // --- 새 글: 중심 노드 하나만 있는 빈 맵으로 시작 ---
+    // --- 새 문서: 중심 노드 하나만 있는 빈 맵으로 시작 ---
     function newMap() {
       editingNodeId = null;
       state.rootId = 'root';
@@ -781,7 +780,7 @@
       centerViewport();
       saveHistory();
       render();
-      showToast('새 글을 시작했습니다. 이전 맵은 실행 취소(Ctrl+Z)로 되돌릴 수 있습니다.');
+      showToast('새 문서를 시작했습니다. 이전 맵은 실행 취소(Ctrl+Z)로 되돌릴 수 있습니다.');
       setTimeout(() => startEditing('root'), 50);
     }
 
